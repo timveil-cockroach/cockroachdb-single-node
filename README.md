@@ -1,5 +1,8 @@
 # CockroachDB Single Node
 
+> [!NOTE]
+> This repository is archived and no longer maintained. The code and the last published Docker images remain available as-is.
+
 [![CI Build and Test](https://github.com/timveil-cockroach/cockroachdb-single-node/actions/workflows/ci.yml/badge.svg)](https://github.com/timveil-cockroach/cockroachdb-single-node/actions/workflows/ci.yml)
 [![Release Docker Image](https://github.com/timveil-cockroach/cockroachdb-single-node/actions/workflows/docker-release.yml/badge.svg)](https://github.com/timveil-cockroach/cockroachdb-single-node/actions/workflows/docker-release.yml)
 [![Docker Hub](https://img.shields.io/docker/pulls/timveil/cockroachdb-single-node)](https://hub.docker.com/repository/docker/timveil/cockroachdb-single-node)
@@ -33,7 +36,7 @@ docker exec -it <container_id> /cockroach/cockroach sql --insecure
 ```bash
 docker run -d -p 8080:8080 -p 26257:26257 \
   -e "DATABASE_NAME=myapp" \
-  -e "MEMORY_SIZE=1" \
+  -e "MEMORY_SIZE=.5" \
   timveil/cockroachdb-single-node:latest
 ```
 
@@ -42,7 +45,7 @@ docker run -d -p 8080:8080 -p 26257:26257 \
 | Variable | Description | Example | Default |
 |----------|-------------|---------|---------|
 | `DATABASE_NAME` | Creates a database with this name on startup | `testdb` | None |
-| `MEMORY_SIZE` | Uses in-memory storage with specified size (GB) | `0.5` | Persistent storage |
+| `MEMORY_SIZE` | Uses in-memory storage of this size: a fraction of total memory (`.5` = 50%), a percentage (`25%`) or bytes (`1GiB`) | `.5` | On-disk storage |
 
 ## GitHub Actions Integration
 
@@ -133,10 +136,6 @@ docker ps --filter "health=healthy"
 docker exec <container_id> /cockroach/cockroach sql --insecure --execute="SELECT 1"
 ```
 
-## Contributing
-
-Contributions are welcome! Please see our [GitHub Actions workflows](.github/workflows/) for CI/CD processes.
-
 ## License
 
-This project is licensed under the Apache License 2.0 - see the [CockroachDB license](https://github.com/cockroachdb/cockroach/blob/master/LICENSE) for details.
+Licensed under the [Apache License 2.0](LICENSE).

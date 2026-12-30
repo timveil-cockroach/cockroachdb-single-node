@@ -23,14 +23,27 @@ jobs:
       with:
         context: .
         push: false
+        load: true
         tags: cockroachdb-single-node:test
         cache-from: type=gha
         cache-to: type=gha,mode=max
     
-    - name: Test Docker image build
+    - name: Smoke test container
       run: |
-        docker run --rm cockroachdb-single-node:test --version || true
-    
+        set -euo pipefail
+        docker run -d --name smoke -e DATABASE_NAME=smoketest -e MEMORY_SIZE=.25 cockroachdb-single-node:test
+        for _ in $(seq 1 60); do
+          if docker exec smoke ./cockroach sql --insecure --format=tsv --execute="SHOW DATABASES" 2>/dev/null | cut -f1 | grep -qx smoketest; then
+            echo "database smoketest exists"
+            docker rm -f smoke
+            exit 0
+          fi
+          sleep 2
+        done
+        echo "database smoketest was not created within 120s"
+        docker logs smoke
+        exit 1
+
     - name: Validate SQL files
       run: |
         for file in *.sql; do

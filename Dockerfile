@@ -1,7 +1,7 @@
 FROM cockroachdb/cockroach:latest
 
 LABEL maintainer="tjveil@gmail.com" \
-      org.opencontainers.image.source="https://github.com/timveil/cockroachdb-single-node" \
+      org.opencontainers.image.source="https://github.com/timveil-cockroach/cockroachdb-single-node" \
       org.opencontainers.image.description="Single-node CockroachDB for CI/CD and testing" \
       org.opencontainers.image.licenses="Apache-2.0"
 
